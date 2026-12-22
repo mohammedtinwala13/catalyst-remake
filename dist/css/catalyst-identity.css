@@ -1,0 +1,12 @@
+/* Logo artwork and theme toggle. The supplied mark and wordmark are used unchanged; only the blend/filter flips between themes.
+   Everything else for the landing page now lives in catalyst-site.css and uses theme tokens only. */
+.brand { gap: 8px; }
+.logo-symbol { display: grid; place-items: center; width: 34px; height: 32px; flex: none; color: var(--catalyst-text); }
+.logo-symbol img { display: block; width: 32px; height: 25px; object-fit: contain; filter: invert(1); transition: filter .25s ease; }
+[data-theme="light"] .logo-symbol img { filter: none; }
+.wordmark-crop { position: relative; display: block; overflow: hidden; width: 180px; aspect-ratio: 920 / 180; flex: none; }
+.wordmark-crop img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; filter: none; mix-blend-mode: screen; }
+[data-theme="light"] .wordmark-crop img { filter: invert(1); mix-blend-mode: multiply; }
+.site-footer .wordmark-crop { width: 180px; }
+@media (max-width: 760px) { .wordmark-crop { width: 140px; } .brand { gap: 6px; } .logo-symbol, .logo-symbol img { width: 28px; } }
+@media (max-width: 480px) { .wordmark-crop { width: 108px; } }

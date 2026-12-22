@@ -1,0 +1,59 @@
+/* Optional reusable CATALYST primitives. Import catalyst-tokens.css before this file. */
+.catalyst-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--catalyst-space-2);
+  padding: 0 var(--catalyst-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--catalyst-radius-md);
+  background: var(--catalyst-blue);
+  color: #fff;
+  font: 600 .9rem/1 var(--catalyst-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--catalyst-duration-fast) var(--catalyst-ease), transform var(--catalyst-duration-fast) var(--catalyst-ease), box-shadow var(--catalyst-duration-fast) var(--catalyst-ease);
+}
+.catalyst-button:hover { background: var(--catalyst-blue-hover); box-shadow: var(--catalyst-glow-blue); }
+.catalyst-button:active { transform: translateY(1px); }
+.catalyst-button:focus-visible, .catalyst-input:focus-visible, .catalyst-select:focus-visible, .catalyst-textarea:focus-visible, .catalyst-nav a:focus-visible, .catalyst-modal__close:focus-visible {
+  outline: 3px solid var(--catalyst-violet); outline-offset: 3px;
+}
+.catalyst-button:disabled, .catalyst-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.catalyst-button--secondary { border-color: var(--catalyst-border); background: var(--catalyst-surface); color: var(--catalyst-text); }
+.catalyst-button--secondary:hover { background: var(--catalyst-surface-raised); }
+.catalyst-button--quiet { background: transparent; color: var(--catalyst-text); }
+.catalyst-button--quiet:hover { background: var(--catalyst-surface-raised); box-shadow: none; }
+.catalyst-button--danger { background: var(--catalyst-danger); color: #fff; }
+
+.catalyst-card { padding: var(--catalyst-space-6); border: 1px solid var(--catalyst-border); border-radius: var(--catalyst-radius-lg); background: var(--catalyst-surface); color: var(--catalyst-text); box-shadow: var(--catalyst-shadow-sm); }
+.catalyst-card--interactive { transition: border-color var(--catalyst-duration-normal) var(--catalyst-ease), transform var(--catalyst-duration-normal) var(--catalyst-ease), box-shadow var(--catalyst-duration-normal) var(--catalyst-ease); }
+.catalyst-card--interactive:hover { transform: translateY(-2px); border-color: var(--catalyst-blue); box-shadow: var(--catalyst-shadow-md); }
+
+.catalyst-nav { min-height: 64px; display: flex; align-items: center; gap: var(--catalyst-space-6); padding-inline: var(--catalyst-space-6); border-bottom: 1px solid var(--catalyst-border); background: color-mix(in srgb, var(--catalyst-bg) 92%, transparent); color: var(--catalyst-text); }
+.catalyst-nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--catalyst-text-muted); text-decoration: none; }
+.catalyst-nav a:hover, .catalyst-nav a[aria-current="page"] { color: var(--catalyst-text); }
+
+.catalyst-field { display: grid; gap: var(--catalyst-space-2); color: var(--catalyst-text); font: 500 .875rem/1.4 var(--catalyst-font-body); }
+.catalyst-input, .catalyst-select, .catalyst-textarea { width: 100%; min-height: 44px; padding: var(--catalyst-space-3) var(--catalyst-space-4); border: 1px solid var(--catalyst-border); border-radius: var(--catalyst-radius-md); background: var(--catalyst-surface); color: var(--catalyst-text); font: 400 1rem/1.5 var(--catalyst-font-body); }
+.catalyst-input::placeholder, .catalyst-textarea::placeholder { color: var(--catalyst-text-muted); opacity: .8; }
+.catalyst-input[aria-invalid="true"], .catalyst-select[aria-invalid="true"], .catalyst-textarea[aria-invalid="true"] { border-color: var(--catalyst-danger); }
+.catalyst-field__help { color: var(--catalyst-text-muted); font-size: .8125rem; }
+.catalyst-field__error { color: var(--catalyst-danger); font-size: .8125rem; }
+.catalyst-textarea { min-height: 120px; resize: vertical; }
+
+.catalyst-modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--catalyst-space-5); background: rgb(3 5 10 / .72); }
+.catalyst-modal { width: min(560px, 100%); max-height: min(90vh, 800px); overflow: auto; padding: var(--catalyst-space-8); border: 1px solid var(--catalyst-border); border-radius: var(--catalyst-radius-xl); background: var(--catalyst-surface-raised); color: var(--catalyst-text); box-shadow: var(--catalyst-shadow-lg); }
+.catalyst-modal__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--catalyst-space-4); }
+.catalyst-modal__close { width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid var(--catalyst-border); border-radius: var(--catalyst-radius-md); background: var(--catalyst-surface); color: var(--catalyst-text); cursor: pointer; }
+
+@media (max-width: 680px) {
+  .catalyst-nav { min-height: 60px; gap: var(--catalyst-space-3); padding-inline: var(--catalyst-space-4); }
+  .catalyst-card { padding: var(--catalyst-space-5); }
+  .catalyst-modal-backdrop { padding: var(--catalyst-space-3); }
+  .catalyst-modal { padding: var(--catalyst-space-6); border-radius: var(--catalyst-radius-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
